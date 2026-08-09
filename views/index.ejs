@@ -14,13 +14,12 @@
                 <% tasks.forEach(function(task) { %>
                     <li>
                         <ul>
-                            <li>_id: <%= task._id %></li>
                             <li>title: <%= task.title %></li>
                             <li>description: <%= task.description %></li>
                             <li>priority: <%= task.priority %></li>
                             <li>completed: <%= task.completed %></li>
                             <li>dueDate: <%= task.dueDate %></li>
-                            <li>createdAt: <%= task.creationDate %></li>
+                            <li>created: <%= task.creationDate %></li>
                         </ul>
                     </li>
                 <% }); %>

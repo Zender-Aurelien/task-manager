@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <div class="create-task">
+            <form action="/tasks" method="POST">
+                <label for="title">Task Name:</label>
+                <input type="text" id="title" name="title" required>
+                <label for="priority">Priority</label>
+                <select name="priority" id="priority">
+                    <option value="">Please choose priority.</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+                <label for="dueDate">Due Date(optional)</label>
+                <input type="date" id="date" name="date">
+
+            </form>
+        </div>
+    </body>
+</html>
