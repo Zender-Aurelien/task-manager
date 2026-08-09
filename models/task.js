@@ -21,8 +21,12 @@ const taskSchema = new Schema({
     dueDate:{
         type:String,
         required:false
+    },
+    creationDate:{
+        type:String,
+        required:true
     }
-});
+},{timestamps:true});
 
 const Task=mongoose.model('Task', taskSchema);
 module.exports=Task;
