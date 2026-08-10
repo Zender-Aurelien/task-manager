@@ -31,28 +31,22 @@ app.get('/new-task', (req, res) => {
     res.render('new-task');
 });
 
-
-// List all tasks. Visit http://localhost:3000/tasks in a browser to verify persistence.
-// app.get('/tasks', async (req, res) => {
-//     const tasks = await Task.find().sort({ createdAt: -1 });
-//     res.json(tasks);
-// });
-
-// One-click manual test: visit http://localhost:3000/tasks/test-add to insert a sample task.
-app.get('/tasks/test-add', async (req, res) => {
+app.post('/tasks', async (req, res) => {
     try {
-        const task = await Task.create({
-            title: `Sample task`,
-            description: 'Created via /tasks/test-add for manual testing',
-            priority: 'low',
+        const { title, priority, date } = req.body;
+        await Task.create({
+            title,
+            priority,
             completed: false,
-            creationDate:`${dayjs().format('YYYY-MM-DD HH:mm')}`
+            dueDate: date,
+            creationDate: dayjs().format('YYYY-MM-DD HH:mm')
         });
-        res.json(task);
+        res.redirect('/tasks');
     } catch (err) {
-        res.status(400).json({ error: err.message });
+        res.status(400).send(err.message);
     }
 });
+
 
 app.listen(3000, () => console.log('Server running on http://localhost:3000'));
 
