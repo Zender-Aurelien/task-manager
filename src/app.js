@@ -1,4 +1,5 @@
 require('dotenv').config();
+const path=require('path');
 const express=require('express');
 const mongoose=require('mongoose');
 const dayjs = require('dayjs')
@@ -15,6 +16,7 @@ mongoose.connect(dbURI).then((result) =>{
 }).catch((err) => console.log(err));
 
 app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
 
 app.get('/', (req, res)=>{
     res.redirect('/tasks');
@@ -44,6 +46,15 @@ app.post('/tasks', async (req, res) => {
         res.redirect('/tasks');
     } catch (err) {
         res.status(400).send(err.message);
+    }
+});
+
+app.delete('/tasks/:id', async (req, res) => {
+    try {
+        await Task.findByIdAndDelete(req.params.id);
+        res.status(204).end();
+    } catch (err) {
+        res.status(400).json({ error: err.message });
     }
 });
 

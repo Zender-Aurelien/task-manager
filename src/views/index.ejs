@@ -17,13 +17,30 @@
                         <ul>
                             <li>title: <%= task.title %></li>
                             <li>priority: <%= task.priority %></li>
-                            <li>completed: <%= task.completed %></li>
                             <li>dueDate: <%= task.dueDate %></li>
                             <li>created: <%= task.creationDate %></li>
                         </ul>
+                        <button class="js-delete" data-id="<%= task._id %>">Delete</button>
                     </li>
                 <% }); %>
             </ul>
         <% } %>
+
+        <script>
+            document.querySelectorAll('.js-delete').forEach((delBtn) => {
+                delBtn.addEventListener('click', (e) => {
+                    const id = e.currentTarget.dataset.id;
+
+                    fetch(`/tasks/${id}`, { method: 'DELETE' })
+                        .then((response) => {
+                            if (!response.ok) throw new Error('Failed to delete task');
+                            window.location.href = '/tasks';
+                        })
+                        .catch((err) => {
+                            console.log(err);
+                        });
+                });
+            });
+        </script>
     </body>
 </html>
